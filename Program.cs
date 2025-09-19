@@ -5,7 +5,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Configure EF Core with SQLite
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=app.db"));
+    options.UseSqlite("Data Source=app.db")
+    // .UseLazyLoadingProxies() // Enable Lazy Loading
+    .EnableSensitiveDataLogging() // Show parameter values
+    .LogTo(Console.WriteLine, LogLevel.Information)); //To see how EF Core queries are executed, enable logging.
     
 // Add services to the container.
 builder.Services.AddControllersWithViews();

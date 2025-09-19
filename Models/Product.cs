@@ -18,5 +18,8 @@ namespace MvcWebApp.Models
 
         // Navigation Property
         public Category? Category { get; set; }
+
+        // Virtual for Lazy Loading
+        // public virtual Category? Category { get; set; }
     }
 }
